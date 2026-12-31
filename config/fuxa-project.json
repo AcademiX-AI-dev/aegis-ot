@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "server": {
+    "name": "Aegis-OT SCADA Server",
+    "rate": 1000
+  },
+  "devices": {
+    "d_plc_01": {
+      "id": "d_plc_01",
+      "name": "Aegis_Virtual_PLC",
+      "type": "ModbusTCP",
+      "property": {
+        "address": "172.28.0.10:5020",
+        "slaveid": 1,
+        "options": ""
+      },
+      "enabled": true,
+      "polling": 1000,
+      "tags": {
+        "t_pressure": {
+          "id": "t_pressure",
+          "name": "Reactor_Pressure_Bar",
+          "type": "Int16",
+          "address": "0",
+          "memaddress": "400001"
+        },
+        "t_temp": {
+          "id": "t_temp",
+          "name": "Core_Temp_Celsius",
+          "type": "Int16",
+          "address": "1",
+          "memaddress": "400002"
+        },
+        "t_valve": {
+          "id": "t_valve",
+          "name": "Emergency_Valve_State",
+          "type": "Int16",
+          "address": "2",
+          "memaddress": "400003"
+        }
+      }
+    }
+  },
+  "hmi": {
+    "views": [
+      {
+        "id": "v_main",
+        "name": "Main_Control_Room",
+        "profile": {
+          "width": 1024,
+          "height": 768,
+          "bkcolor": "#1e2229"
+        },
+        "items": {}
+      }
+    ]
+  }
+}
