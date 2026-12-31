@@ -1,8 +1,8 @@
 # 🛡️ Aegis-OT (v0.1)
 
-![License: GPL v3](https://shields.io/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg)
-![Shell Script](https://shields.io/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg)
-![Domain](https://shields.io/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg)
+![License: GPL v3](https://shields.io/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg)
+![Shell Script](https://shields.io/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg)
+![Domain](https://shields.io/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg)
 
 **Aegis-OT** is a lightweight, zero-bloat SCADA/ICS cybersecurity lab orchestrated entirely via **pure Bash** and Docker. Built under the **AcademiX** initiative alongside *gordian-sec*, it provides an instant, browser-accessible Operational Technology (OT) environment to demonstrate, test, and analyze industrial protocol vulnerabilities (Modbus TCP) without heavy dependencies.
 
@@ -27,7 +27,7 @@ The lab spins up an isolated Docker subnet (`172.28.0.0/16`) containing:
 
 ### Installation
 ```bash
-git clone https://github.com
+git clone https://github.com/AcademiX-AI-dev/aegis-ot.git
 cd aegis-ot
 chmod +x aegis-ot.sh
 ./aegis-ot.sh install
