@@ -77,3 +77,7 @@ This tool is created strictly for **educational purposes, authorized security re
 
 ## 📄 License
 Distributed under the **GNU General Public License v3.0 (GPL-3.0)**. See `LICENSE` for more information.
+
+## Credits & Attribution
+- **Concept, Philosophy & Project Lead:** Developer of **AcademiX GNU/Linux** (originator of the *"cyberpolitician"* term and the anti-bloat, UNIX-first design vision).
+- **CLI Engine Architecture & Bash Implementation:** Co-designed and generated with **Google AI (Gemini)**.
