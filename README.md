@@ -1,83 +1,65 @@
-# 🛡️ Aegis-OT (v0.1)
-
-![License: GPL v3](https://shields.io/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg)
-![Shell Script](https://shields.io/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg)
-![Domain](https://shields.io/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg/Domain-ICS%20%2F%20SCADA%20Security-red.svg/Written%20in-Bash-121011.svg?logo=gnu-bash/License-GPLv3-blue.svg)
-
-**Aegis-OT** is a lightweight, zero-bloat SCADA/ICS cybersecurity lab orchestrated entirely via **pure Bash** and Docker. Built under the **AcademiX** initiative alongside *gordian-sec*, it provides an instant, browser-accessible Operational Technology (OT) environment to demonstrate, test, and analyze industrial protocol vulnerabilities (Modbus TCP) without heavy dependencies.
+# 🛡️ Aegis-OT (v0.2)
+**Lightweight SCADA/ICS Cybersecurity & Modbus TCP Simulation Lab**  
+*Developed by [AcademiX](https://github.com) — Licensed under GNU GPL v3.0*
 
 ---
 
-## 🏗️ Architecture
+## 📖 Overview
+**Aegis-OT** is a zero-bloat, containerized Industrial Control System (ICS) and Operational Technology (OT) security lab designed for cybersecurity students, researchers, and educators. 
 
-The lab spins up an isolated Docker subnet (`172.28.0.0/16`) containing:
-1. **Virtual PLC (`aegis_plc`):** A Modbus TCP server (`172.28.0.10:502`, mapped locally to `127.0.0.1:5020`) holding simulated industrial registers.
-2. **SCADA Web HMI (`aegis_hmi`):** A [FUXA](https://github.com) web-based Human-Machine Interface (`http://localhost:1881`) for real-time browser visualization and control.
-3. **Pure-Bash Attack CLI:** Native `printf` + `nc` raw hexadecimal packet injection—no Python or external exploit frameworks required.
+Unlike heavy industrial suites, **v0.2** features a native **10 KB HTML5/Canvas SCADA HMI** backed by a pure Bash Modbus-to-JSON telemetry bridge and a virtual Modbus TCP PLC.
+
+### Architecture
+* **Virtual PLC (`aegis_plc`):** Exposes unauthenticated Modbus TCP on `127.0.0.1:5020` (`172.28.0.10` internal).
+* **SCADA Web HMI (`aegis_hmi`):** Lightweight `nginx:alpine` container serving a real-time dark-mode control room on `http://localhost:1881`.
+* **Telemetry & Physics Engine (`aegis-ot.sh`):** Pure Bash CLI (`nc`, `od`, `printf`) handling packet crafting, register decoding, live monitoring, and optional reactor physics drift.
 
 ---
 
 ## 🚀 Quick Start
 
-### Prerequisites
-* Linux / WSL2
-* `docker`
-* `netcat` (`nc`)
-* `tcpdump` *(optional, for packet sniffing)*
-
-### Installation
 ```bash
-git clone https://github.com/AcademiX-AI-dev/aegis-ot.git
+git clone https://github.com
 cd aegis-ot
 chmod +x aegis-ot.sh
 ./aegis-ot.sh install
-
 ```
 
-Once installed, open your browser and navigate to:
-👉 **`http://localhost:1881`**
+Open **`http://localhost:1881`** in your browser to access the SCADA Control Room.
 
 ---
 
-## ⚔️ Lab Scenarios (Attack & Analysis)
+## 🛠️ CLI Commands
 
-### 1. Unauthenticated Register Injection (`Function Code 0x06`)
-Modbus TCP lacks built-in authentication. Anyone with network access to port `502` can overwrite PLC registers.
+| Command | Description |
+| :--- | :--- |
+| `./aegis-ot.sh install` | Builds the isolated OT network, starts PLC & HMI containers, and launches the telemetry bridge. |
+| `./aegis-ot.sh guide` | Displays the interactive lab manual, register map, and progressive attack hints. |
+| `./aegis-ot.sh read` | Queries Modbus Holding Registers (`FC 0x03`) and decodes hex values to decimal. |
+| `./aegis-ot.sh watch` | Opens a live terminal telemetry dashboard synchronized with the Web HMI. |
+| `./aegis-ot.sh sim-start` | Enables realistic reactor physics (sensor drift every 2s + automated relief valve logic). |
+| `./aegis-ot.sh sim-stop` | Pauses the physical process simulation. |
+| `./aegis-ot.sh inject [reg] [val]` | Crafts and sends a raw Modbus TCP `FC 0x06` (*Write Single Register*) packet. |
+| `./aegis-ot.sh sniff` | Captures cleartext Modbus TCP packets on port `5020` using `tcpdump`. |
+| `./aegis-ot.sh status` | Shows container states and background daemon status. |
+| `./aegis-ot.sh destroy` | Stops all background processes and removes containers and networks. |
 
-Pre-configured registers:
-* **Register `0`**: Reactor Pressure (Default: `45` Bar)
-* **Register `1`**: Core Temperature (Default: `60` °C)
-* **Register `2`**: Emergency Valve State (Default: `0` - Closed)
+---
 
-Simulate an attacker forcing the Reactor Pressure to a critical level (`999`):
-```bash
-./aegis-ot.sh inject 0 999
+## 🎯 Lab Scenarios (PLC Register Map)
 
-```
-Watch the value update in real time inside your browser HMI.
+| Register | Modbus Address | Process Variable | Safe Range | Critical Threshold |
+| :--- | :--- | :--- | :--- | :--- |
+| **Reg 0** | `400001` | Reactor Pressure (`Bar`) | `20 – 100` | `> 100 Bar` |
+| **Reg 1** | `400002` | Core Temperature (`°C`) | `30 – 85` | `> 85 °C` |
+| **Reg 2** | `400003` | Emergency Relief Valve | `0` (Closed) | `1` (Open / Active) |
 
-### 2. Cleartext Traffic Interception
-Modbus TCP transmits all commands and sensor readings in cleartext. Capture and inspect the raw hexadecimal payloads:
-```bash
-./aegis-ot.sh sniff
-
-```
-
-### 3. Teardown
-Remove all containers and the isolated OT network cleanly:
-```bash
-./aegis-ot.sh destroy
-
-```
+1. **Reconnaissance:** Run `./aegis-ot.sh read` to enumerate registers without credentials.
+2. **Alarm Spoofing:** Run `./aegis-ot.sh inject 0 999` to trigger a critical pressure alert on the HMI.
+3. **Safety Logic Override:** Enable `./aegis-ot.sh sim-start`, overheat the core (`./aegis-ot.sh inject 1 95`), observe the PLC automatically opening Relief Valve `Reg 2 = 1`, then force-close it (`./aegis-ot.sh inject 2 0`).
+4. **Packet Inspection:** Run `./aegis-ot.sh sniff` while injecting payloads to inspect raw MBAP headers in cleartext.
 
 ---
 
 ## ⚠️ Disclaimer
-This tool is created strictly for **educational purposes, authorized security research, and OT/ICS training**. Never run offensive Modbus payloads against production industrial equipment.
-
-## 📄 License
-Distributed under the **GNU General Public License v3.0 (GPL-3.0)**. See `LICENSE` for more information.
-
-## Credits & Attribution
-- **Concept, Philosophy & Project Lead:** Developer of **AcademiX GNU/Linux** (originator of the *"cyberpolitician"* term and the anti-bloat, UNIX-first design vision).
-- **CLI Engine Architecture & Bash Implementation:** Co-designed and generated with **Google AI (Gemini)**.
+This tool is intended strictly for **educational and authorized laboratory testing** inside isolated environments.
