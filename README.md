@@ -67,3 +67,7 @@ Open **`http://localhost:1881`** in your browser to access the SCADA Control Roo
 
 ## ⚠️ Disclaimer
 This tool is intended strictly for **educational and authorized laboratory testing** inside isolated environments.
+
+## Credits & Attribution
+- **Concept, Philosophy & Project Lead:** Developer of **AcademiX GNU/Linux** (originator of the *"cyberpolitician"* term and the anti-bloat, UNIX-first design vision).
+- **CLI Engine Architecture & Bash Implementation:** Co-designed and generated with **Google AI (Gemini)**.
