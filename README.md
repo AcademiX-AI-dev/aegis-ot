@@ -19,7 +19,7 @@ Unlike heavy industrial suites, **v0.2** features a native **10 KB HTML5/Canvas 
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com
+git clone https://github.com/AcademiX-AI-dev/aegis-ot.git
 cd aegis-ot
 chmod +x aegis-ot.sh
 ./aegis-ot.sh install
