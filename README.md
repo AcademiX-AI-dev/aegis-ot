@@ -1,4 +1,4 @@
-# 🛡️ Aegis-OT (v0.2)
+# 🛡️ Aegis-OT (v0.3)
 **Lightweight SCADA/ICS Cybersecurity & Modbus TCP Simulation Lab**  
 *Developed by [AcademiX](https://github.com) — Licensed under GNU GPL v3.0*
 
