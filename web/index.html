@@ -206,8 +206,8 @@
 <body>
 
 <header>
-    <div class="brand">AEGIS-OT // HMI <span>v0.2 | AcademiX Lab</span></div>
-    <div><button class="btn-guide" onclick="document.getElementById('guideModal').style.display='flex'">[ ? LAB MANUAL ]</button><div id="conn-status" style="display:inline-block" class="conn-badge">PLC ONLINE (172.28.0.10:5020)</div></div>
+    <div class="brand">AEGIS-OT // HMI <span>v0.3 | AcademiX Blue Team Lab</span></div>
+    <div><button class="btn-guide" onclick="document.getElementById('guideModal').style.display='flex'">[ ? LAB MANUAL ]</button><div id="ids-status" class="conn-badge" style="margin-right:10px;border-color:#8b949e;color:#8b949e;background:rgba(139,148,158,0.1);">IDS: OFF</div><div id="conn-status" style="display:inline-block" class="conn-badge">PLC ONLINE (172.28.0.10:5020)</div></div>
 </header>
 
 <div id="alert-banner">
@@ -317,6 +317,17 @@
   </div>
 </div>
 
+
+<div class="chart-panel">
+    <div class="card-header">
+        <span>IDS SECURITY EVENTS & INCIDENT LOG</span>
+        <span id="ids-mode-label">Mode: Passive / Disabled</span>
+    </div>
+    <div id="incident-list" style="max-height:140px;overflow-y:auto;font-size:0.82rem;line-height:1.6;color:#8b949e;">
+        <div>[SYS] Telemetry initialized. Waiting for IDS engine...</div>
+    </div>
+</div>
+
 <footer>
     <div>Protocol: Modbus TCP (Cleartext / No Auth)</div>
     <div>Target: 127.0.0.1:5020 | AcademiX GNU/Linux</div>
@@ -421,6 +432,36 @@ vText.style.color = 'var(--status-ok)';
             if (pressureHistory.length > maxSamples) pressureHistory.shift();
             if (tempHistory.length > maxSamples) tempHistory.shift();
             drawChart();
+
+            
+            const idsBadge = document.getElementById("ids-status");
+            const mode = (data.defense || "OFF").toUpperCase();
+            idsBadge.textContent = "IDS: " + mode;
+            document.getElementById("ids-mode-label").textContent = "Active Defense Mode: " + mode;
+            if (mode === "FAILSAFE") {
+                idsBadge.style.borderColor = "#3fb950"; idsBadge.style.color = "#3fb950"; idsBadge.style.background = "rgba(63,185,80,0.15)";
+            } else if (mode === "IDS") {
+                idsBadge.style.borderColor = "#d29922"; idsBadge.style.color = "#d29922"; idsBadge.style.background = "rgba(210,153,34,0.15)";
+            } else {
+                idsBadge.style.borderColor = "#8b949e"; idsBadge.style.color = "#8b949e"; idsBadge.style.background = "rgba(139,148,158,0.1)";
+            }
+
+            try {
+                const incRes = await fetch("incidents.json?t=" + Date.now());
+                if (incRes.ok) {
+                    const rawInc = await incRes.text();
+                    const listEl = document.getElementById("incident-list");
+                    if (rawInc !== window._lastIncRaw) {
+                        window._lastIncRaw = rawInc;
+                        const events = JSON.parse(rawInc);
+                        if (events.length > 0) {
+                        listEl.innerHTML = events.slice().reverse().map(e =>
+                            `<div style="color:${e.level==='MITIGATED'?'#3fb950':'#f85149'}">[${e.time}] <strong>[${e.level}]</strong> ${e.msg}</div>`
+                        ).join("");
+                        }
+                    }
+                }
+            } catch (e) {}
 
             document.getElementById('last-update').textContent = 'Last poll: ' + (data.timestamp || new Date().toLocaleTimeString());
 

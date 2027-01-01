@@ -43,6 +43,8 @@ Open **`http://localhost:1881`** in your browser to access the SCADA Control Roo
 | `./aegis-ot.sh sniff` | Captures cleartext Modbus TCP packets on port `5020` using `tcpdump`. |
 | `./aegis-ot.sh status` | Shows container states and background daemon status. |
 | `./aegis-ot.sh destroy` | Stops all background processes and removes containers and networks. |
+| `./aegis-ot.sh defend [ids\|failsafe\|off]` | Switches the Blue Team IDS engine between passive anomaly logging (`ids`), active auto-mitigation (`failsafe`), or `off`. |
+
 
 ---
 
@@ -58,6 +60,8 @@ Open **`http://localhost:1881`** in your browser to access the SCADA Control Roo
 2. **Alarm Spoofing:** Run `./aegis-ot.sh inject 0 999` to trigger a critical pressure alert on the HMI.
 3. **Safety Logic Override:** Enable `./aegis-ot.sh sim-start`, overheat the core (`./aegis-ot.sh inject 1 95`), observe the PLC automatically opening Relief Valve `Reg 2 = 1`, then force-close it (`./aegis-ot.sh inject 2 0`).
 4. **Packet Inspection:** Run `./aegis-ot.sh sniff` while injecting payloads to inspect raw MBAP headers in cleartext.
+5. **Active Defense & Auto-Mitigation (Blue Team):** Enable `./aegis-ot.sh defend failsafe` and repeat `./aegis-ot.sh inject 0 999` — watch the IDS engine neutralize the spike back to `45 Bar` within 1 second and log the event in the Web HMI.
+
 
 ---
 
